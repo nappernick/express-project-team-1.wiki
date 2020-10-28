@@ -71,6 +71,22 @@ on `[storyId, userId]` adds it for us.
 | `updatedAt`          | datetime  | not null                       |
 
 - `commenterId` references `Users` table
+- `commentedOnId` references `Stories` table
 - index on `commenterId` and `commentedOnId`
+- Sequelize `belongsTo` `Users` association
+- Sequelize `belongsTo` `Stories` association
+
+## `Pinned`
+| column name          | data type | details                        |
+|:---------------------|:---------:|:-------------------------------|
+| `id`                 | integer   | not null, primary key          |
+| `pinnerId`           | integer   | not null, indexed, foreign key |
+| `pinnedStoryId`      | integer   | not null, indexed, foreign key |
+| `createdAt`          | datetime  | not null                       |
+| `updatedAt`          | datetime  | not null                       |
+
+- `pinnerId` references `Users` table
+- `pinnedStoryId` references `Stories` table
+- index on `pinnerId` and `pinnedStoryId`
 - Sequelize `belongsTo` `Users` association
 - Sequelize `belongsTo` `Stories` association
